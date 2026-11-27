@@ -10,9 +10,8 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
-    "test" :"vitest run",
-    "test:watch" : "vitest"
-
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "author": "",
   "license": "ISC",
@@ -30,7 +29,8 @@
     "mongoose": "^9.10.2",
     "nodemailer": "^10.0.11",
     "nodemon": "^3.1.14",
-    "pg": "^8.23.1"
+    "pg": "^8.23.1",
+    "pino": "^10.4.0"
   },
   "devDependencies": {
     "@types/cookie-parser": "^1.4.10",

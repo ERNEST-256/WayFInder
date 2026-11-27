@@ -21,7 +21,8 @@ if (!process.env.PORT) {
 export const env = {
     PORT : PORT,
     ORIGIN: orgins,
-    DATABASE_URL: databaseURL
+    DATABASE_URL: databaseURL,
+    NODE_ENV: process.env.NODE_ENV || "",
 }as const
 
 
