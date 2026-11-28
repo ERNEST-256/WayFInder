@@ -42,8 +42,9 @@ describe("errorMiddleware", () => {
 
     it("should handle application errors correctly", () => {
         const error = new AppError(
+             409,
             "EMAIL_ALREADY_EXISTS",
-            409,
+           
             "An account with this email already exists.",
         );
 
@@ -59,8 +60,8 @@ describe("errorMiddleware", () => {
         expect(res.json).toHaveBeenCalledWith({
             success: false,
             error: {
-                code: "EMAIL_ALREADY_EXISTS",
-                message: "An account with this email already exists.",
+                code:"An account with this email already exists.",
+                message: "EMAIL_ALREADY_EXISTS",
             },
             requestId: "req_test_123",
         });

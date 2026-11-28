@@ -4,8 +4,9 @@ import { AppError } from "./app.errors.js";
 describe("AppError", () => {
 it("should create a structured application error", () => {
 const error = new AppError(
-"An account with this email already exists.",
+
 409,
+"An account with this email already exists.",
 "EMAIL_ALREADY_EXISTS",
 );
 
@@ -21,8 +22,9 @@ const error = new AppError(
 });
 it("should support non-operational errors", () => {
     const error = new AppError(
-        "Unexpected failure.",
+        
         500,
+        "Unexpected failure.",
         "INTERNAL_SERVER_ERROR",
         false,
     );
@@ -30,8 +32,9 @@ it("should support non-operational errors", () => {
 });
 it("should preserve a stack trace", () => {
     const error = new AppError(
-        "Invalid input.",
+        
         400,
+        "Invalid input.",
         "INVALID_INPUT",
     );
     expect(error.stack).toBeDefined();
@@ -42,8 +45,9 @@ it.each([200, 301, 399, 600, 999, 400.5])(
     (statusCode) => {
         expect(
             () => new AppError(
-                "Invalid error.",
+               
                 statusCode,
+                 "Invalid error.",
                 "INVALID_ERROR",
             ),
         ).toThrow(RangeError);
@@ -51,12 +55,12 @@ it.each([200, 301, 399, 600, 999, 400.5])(
 );
 it("should reject an empty error code", () => {
     expect(
-        () => new AppError("Invalid request.", 400, ""),
+        () => new AppError( 400,"Invalid request.", ""),
     ).toThrow(TypeError);
 });
 it("should reject an empty error message", () => {
     expect(
-        () => new AppError("   ", 400, "INVALID_REQUEST"),
+        () => new AppError( 400,"   ", "INVALID_REQUEST"),
     ).toThrow(TypeError);
 });
 
