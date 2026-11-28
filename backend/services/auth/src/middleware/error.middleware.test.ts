@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import type { Request, Response, NextFunction } from "express";
 
-import { errorMiddleware } from "./errors.middlewares.js";
+import { errorHandler } from "./errors.middlewares.js";
 import { AppError } from "../errors/app.errors.js";
 import { logger } from "../config/logger.js";
 
@@ -42,12 +42,12 @@ describe("errorMiddleware", () => {
 
     it("should handle application errors correctly", () => {
         const error = new AppError(
-            "An account with this email already exists.",
-            409,
             "EMAIL_ALREADY_EXISTS",
+            409,
+            "An account with this email already exists.",
         );
 
-        errorMiddleware(
+        errorHandler(
             error,
             req,
             res as unknown as Response,
@@ -71,7 +71,7 @@ describe("errorMiddleware", () => {
     it("should handle unexpected errors with status 500", () => {
         const error = new Error("Database connection failed");
 
-        errorMiddleware(
+        errorHandler(
             error,
             req,
             res as unknown as Response,
@@ -93,7 +93,7 @@ describe("errorMiddleware", () => {
     it("should log unexpected errors with stack traces", () => {
         const error = new Error("Database connection failed");
 
-        errorMiddleware(
+        errorHandler(
             error,
             req,
             res as unknown as Response,
@@ -119,7 +119,7 @@ describe("errorMiddleware", () => {
             "Sensitive database credentials or connection details",
         );
 
-        errorMiddleware(
+        errorHandler(
             error,
             req,
             res as unknown as Response,
@@ -142,7 +142,7 @@ describe("errorMiddleware", () => {
 
         const error = new Error("Response already started");
 
-        errorMiddleware(
+        errorHandler(
             error,
             req,
             res as unknown as Response,
@@ -155,7 +155,7 @@ describe("errorMiddleware", () => {
     });
 
     it("should safely handle non-Error values", () => {
-        errorMiddleware(
+        errorHandler(
             "Unexpected string error",
             req,
             res as unknown as Response,
