@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import type { Request, Response, NextFunction } from "express";
 
-import { errorHandler } from "./errors.middlewares.js";
+import  errorHandler  from "./errors.middlewares.js";
 import { AppError } from "../errors/app.errors.js";
 import { logger } from "../config/logger.js";
 
@@ -174,4 +174,83 @@ describe("errorMiddleware", () => {
             requestId: "req_test_123",
         });
     });
+    it("should map Prisma P2002 errors to HTTP 409", () => {
+    const error = {
+        name: "PrismaClientKnownRequestError",
+        code: "P2002",
+        message: "Unique constraint failed",
+    };
+
+    errorHandler(
+        error,
+        req,
+        res as unknown as Response,
+        next,
+    );
+
+    expect(res.status).toHaveBeenCalledWith(409);
+
+    expect(res.json).toHaveBeenCalledWith({
+        success: false,
+        error: {
+            code: "RESOURCE_CONFLICT",
+            message: "A resource with these details already exists.",
+        },
+        requestId: "req_test_123",
+    });
+
+    expect(logger.error).not.toHaveBeenCalled();
+});
+
+it("should map Prisma P2025 errors to HTTP 404", () => {
+    const error = {
+        name: "PrismaClientKnownRequestError",
+        code: "P2025",
+    };
+
+    errorHandler(
+        error,
+        req,
+        res as unknown as Response,
+        next,
+    );
+
+    expect(res.status).toHaveBeenCalledWith(404);
+
+    expect(res.json).toHaveBeenCalledWith(
+        expect.objectContaining({
+            error: expect.objectContaining({
+                code: "RESOURCE_NOT_FOUND",
+            }),
+        }),
+    );
+});
+
+it("should treat unknown Prisma errors as internal errors", () => {
+    const error = {
+        name: "PrismaClientKnownRequestError",
+        code: "P9999",
+        message: "Internal database details",
+    };
+
+    errorHandler(
+        error,
+        req,
+        res as unknown as Response,
+        next,
+    );
+
+    expect(res.status).toHaveBeenCalledWith(500);
+
+    expect(res.json).toHaveBeenCalledWith(
+        expect.objectContaining({
+            error: {
+                code: "INTERNAL_SERVER_ERROR",
+                message: "An unexpected error occurred.",
+            },
+        }),
+    );
+
+    expect(logger.error).toHaveBeenCalled();
+});
 });
