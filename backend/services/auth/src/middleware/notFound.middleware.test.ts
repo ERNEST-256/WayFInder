@@ -12,9 +12,9 @@ describe("notFoundMiddleware", () => {
       json: vi.fn(),
     } as unknown as Response;
 
-    const next = vi.fn() as NextFunction;
+    const next = vi.fn();
 
-    notFoundMiddleware(req, res, next);
+    notFoundMiddleware(req, res, next as unknown as NextFunction);
 
     expect(next).toHaveBeenCalledOnce();
 
@@ -27,9 +27,9 @@ describe("notFoundMiddleware", () => {
   it("should use the ROUTE_NOT_FOUND error code", () => {
     const req = {} as Request;
     const res = {} as Response;
-    const next = vi.fn() as NextFunction;
+    const next = vi.fn();
 
-    notFoundMiddleware(req, res, next);
+    notFoundMiddleware(req, res, next as unknown as NextFunction);
 
     const error = next.mock.calls[0][0];
 
@@ -39,9 +39,9 @@ describe("notFoundMiddleware", () => {
   it("should provide the expected error message", () => {
     const req = {} as Request;
     const res = {} as Response;
-    const next = vi.fn() as NextFunction;
+    const next = vi.fn();
 
-    notFoundMiddleware(req, res, next);
+    notFoundMiddleware(req, res, next as unknown as NextFunction);
 
     const error = next.mock.calls[0][0];
 

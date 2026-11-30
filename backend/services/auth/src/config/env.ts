@@ -2,7 +2,7 @@ import "dotenv/config";
 
 const PORT = Number(process.env.PORT) || 8000;
 
-const orgins = process.env.ORIGIN?.split(",").map(origin => origin.trim()).filter(Boolean);
+const orgins = process.env.ORIGINS?.split(",").map(origins => origins.trim()).filter(Boolean);
 
 const databaseURL = process.env.DATABASE_URL;
 
@@ -11,7 +11,7 @@ if(!databaseURL){
 }
 
 if(!orgins?.length){
-  throw new Error("ORIGIN is not defined in the environment variables. Please define ORIGIN as a comma-separated list of allowed origins.");  
+  throw new Error("ORIGINS is not defined in the environment variables. Please define ORIGINS as a comma-separated list of allowed origins.");  
 }
 
 if (!process.env.PORT) {
@@ -20,7 +20,7 @@ if (!process.env.PORT) {
 
 export const env = {
     PORT : PORT,
-    ORIGIN: orgins,
+    ORIGINS: orgins,
     DATABASE_URL: databaseURL,
     NODE_ENV: process.env.NODE_ENV || "",
 }as const
