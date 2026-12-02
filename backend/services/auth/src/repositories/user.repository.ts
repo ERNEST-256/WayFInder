@@ -15,13 +15,19 @@ export const userRepository = {
         })
     },
 
+async findByEmail(email: string) {
+    return prisma.user.findUnique({
+      where: { email },
+    });
 
-    async createUser(input: createUserInput) {
+  },
+
+    async create(input: createUserInput) {
         return prisma.user.create({
             data: {
                 name: input.name,
                 email: input.email,
-                passwordHash: input.passwordHash,
+                passwordHash : input.passwordHash ?? null,
             },
         });
     },
@@ -33,10 +39,10 @@ export const userRepository = {
         });
     },
 
-    async markEmailAsVerified(userId: string) {
+    async markEmailVerified(userId: string) {
         return prisma.user.update({
             where: { id: userId },
-            data: { isEmailVerified: true },
+            data: { emailVerified: true },
         });
     }
 }
