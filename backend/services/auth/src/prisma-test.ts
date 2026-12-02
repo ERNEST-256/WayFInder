@@ -1,4 +1,4 @@
-import {prisma} from "./config/primsa.js";
+import {prisma} from "./config/prisma.js";
 import {env} from "./config/env.js";
 
 async function main() {
